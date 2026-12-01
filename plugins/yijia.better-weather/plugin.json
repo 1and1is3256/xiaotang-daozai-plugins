@@ -1,0 +1,146 @@
+{
+  "id": "yijia.better-weather",
+  "name": "更好的天气",
+  "titleAccent": "天气",
+  "author": "一加一",
+  "version": "1.0.0",
+  "api": 1,
+  "runtime": "js",
+  "entry": "main.js",
+  "cover": "cover.png",
+  "owner": "status",
+  "capabilities": [
+    "status.page",
+    "status.canvas",
+    "action",
+    "card",
+    "storage",
+    "island.pinned",
+    "settings",
+    "timer"
+  ],
+  "dataVersion": 1,
+  "permissions": {
+    "source.read": "https"
+  },
+  "network": {
+    "hosts": [
+      "weather.cma.cn",
+      "www.weather.com.cn",
+      "api.open-meteo.com"
+    ],
+    "sources": [
+      {
+        "key": "cmaview",
+        "url": "https://weather.cma.cn/api/weather/view?stationid={settings.cma_station}"
+      },
+      {
+        "key": "cn",
+        "url": "https://www.weather.com.cn/weather/{settings.cn_code}.shtml"
+      },
+      {
+        "key": "open",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude={settings.lat}&longitude={settings.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=7&wind_speed_unit=ms"
+      }
+    ],
+    "minRefreshSeconds": 600
+  },
+  "attribution": {
+    "label": "中国气象局 · 中国天气网 · Open-Meteo"
+  },
+  "statusLayout": {
+    "components": [
+      { "type": "canvas" }
+    ],
+    "style": {
+      "accent": "#4C9BE8",
+      "icon": "cloud",
+      "surface": "card"
+    }
+  },
+  "refreshSeconds": 600,
+  "settings": [
+    {
+      "key": "provider",
+      "label": "数据源",
+      "type": "choice",
+      "default": "auto",
+      "choices": [
+        { "value": "auto", "label": "自动（国内优先）" },
+        { "value": "cma", "label": "中国气象局" },
+        { "value": "cn", "label": "中国天气网" },
+        { "value": "open", "label": "Open-Meteo" }
+      ]
+    },
+    {
+      "key": "city",
+      "label": "城市名称（显示用）",
+      "type": "text",
+      "default": "烟台"
+    },
+    {
+      "key": "cma_station",
+      "label": "气象局站号（烟台 54765）",
+      "type": "text",
+      "default": "54765"
+    },
+    {
+      "key": "cn_code",
+      "label": "中国天气网代码（烟台 101120501）",
+      "type": "text",
+      "default": "101120501"
+    },
+    {
+      "key": "lat",
+      "label": "纬度",
+      "type": "number",
+      "default": "37.48",
+      "min": -90,
+      "max": 90,
+      "step": 0.001,
+      "precision": 3
+    },
+    {
+      "key": "lon",
+      "label": "经度",
+      "type": "number",
+      "default": "121.44",
+      "min": -180,
+      "max": 180,
+      "step": 0.001,
+      "precision": 3
+    },
+    {
+      "key": "unit",
+      "label": "温度单位",
+      "type": "choice",
+      "default": "c",
+      "choices": [
+        { "value": "c", "label": "摄氏度 °C" },
+        { "value": "f", "label": "华氏度 °F" }
+      ]
+    },
+    {
+      "key": "days",
+      "label": "预报天数",
+      "type": "number",
+      "default": "5",
+      "min": 3,
+      "max": 7,
+      "step": 1,
+      "precision": 0
+    },
+    {
+      "key": "hourly",
+      "label": "显示逐小时预报",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "key": "pinned",
+      "label": "在岛上常驻温度",
+      "type": "switch",
+      "default": "true"
+    }
+  ]
+}
